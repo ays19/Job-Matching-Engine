@@ -1,67 +1,18 @@
 [
   {
-    "id": "jd-001",
-    "title": "Senior React/Next.js Frontend Engineer",
+    "id": "jd-1782750101428",
+    "title": "Django Developer (Internship)",
     "department": "Engineering",
-    "description": "We are looking for a Senior Frontend Engineer to lead the development of our web applications using React and Next.js. You will be responsible for architecting scalable frontend solutions, optimizing performance, and ensuring a seamless user experience.",
+    "description": " Responsibilities:\nAssist in developing and maintaining web applications using Django.\nBuild backend features and REST APIs.\nWrite clean, maintainable, and well-documented code.\nDebug, test, and fix application issues.\nCollaborate with the development team using Git.\n\n\nQualifications\nB.Sc. in Computer Science & Engineering (CSE).\nBasic knowledge of Python and Django.\nFamiliarity with HTML, CSS, JavaScript, and SQL.\nUnderstanding of Git/GitHub is a plus.\nStrong problem-solving skills and eagerness to learn.\nGood problem-solving and communication skills.\nAbility to work independently as well as within a team.\n",
     "requirements": [
-      "5+ years of experience with React.js and modern JavaScript (ES6+)",
-      "Strong experience with Next.js, Server-Side Rendering (SSR), and Static Site Generation (SSG)",
-      "Proficient in TypeScript and state management libraries (Redux, Zustand)",
-      "Experience with modern CSS frameworks like Tailwind CSS",
-      "Understanding of RESTful APIs and GraphQL"
-    ]
-  },
-  {
-    "id": "jd-002",
-    "title": "Backend Python/FastAPI Engineer",
-    "department": "Engineering",
-    "description": "We are seeking a talented Backend Engineer to build high-performance microservices using Python and FastAPI. You will design APIs, work with databases, and optimize backend processes for scale and reliability.",
-    "requirements": [
-      "4+ years of professional Python experience",
-      "Deep understanding of FastAPI and asynchronous programming in Python",
-      "Experience with relational databases (PostgreSQL) and ORMs (SQLAlchemy)",
-      "Knowledge of caching mechanisms (Redis) and message queues (RabbitMQ, Kafka)",
-      "Experience with Docker and CI/CD pipelines"
-    ]
-  },
-  {
-    "id": "jd-003",
-    "title": "Data Scientist / ML Engineer",
-    "department": "Data",
-    "description": "Join our Data team to build predictive models and machine learning pipelines. You will analyze large datasets, develop algorithms, and deploy ML models into production to drive business decisions.",
-    "requirements": [
-      "Master's or Ph.D. in Computer Science, Statistics, or related field",
-      "Strong programming skills in Python and SQL",
-      "Experience with ML frameworks (TensorFlow, PyTorch, Scikit-learn)",
-      "Familiarity with NLP, LLMs, and vector databases",
-      "Experience deploying models using cloud services (AWS SageMaker, GCP Vertex AI)"
-    ]
-  },
-  {
-    "id": "jd-004",
-    "title": "Platform/DevOps Engineer",
-    "department": "Infrastructure",
-    "description": "We are looking for a Platform Engineer to manage our cloud infrastructure, improve deployment pipelines, and ensure system reliability and security.",
-    "requirements": [
-      "Strong experience with cloud platforms (AWS, GCP, or Azure)",
-      "Expertise in containerization (Docker, Kubernetes)",
-      "Proficiency in Infrastructure as Code (Terraform, CloudFormation)",
-      "Experience with CI/CD tools (GitHub Actions, GitLab CI)",
-      "Strong scripting skills in Bash or Python"
-    ]
-  },
-  {
-    "id": "jd-005",
-    "title": "Technical Product Manager",
-    "department": "Product",
-    "description": "As a Technical Product Manager, you will bridge the gap between engineering and business. You will define product vision, manage technical backlogs, and drive the successful delivery of complex software products.",
-    "requirements": [
-      "3+ years of product management experience in B2B SaaS",
-      "Strong technical background, ability to understand architecture and APIs",
-      "Experience with Agile/Scrum methodologies",
-      "Excellent communication skills and stakeholder management",
-      "Data-driven decision making using analytics tools"
+      "Python",
+      "Django",
+      "REST APIs",
+      "HTML",
+      "CSS",
+      "Javascript",
+      "git",
+      "github"
     ]
   }
 ]
