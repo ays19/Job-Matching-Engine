@@ -179,23 +179,23 @@ Respond ONLY with valid JSON in this exact format, no markdown, no explanation:
   "reasoning": "2-3 sentence explanation"
 }}
 """
+    def run_llm_call():
+        return groq_client.chat.completions.create(
+            model=GROQ_MODEL,
+            messages=[
+                {
+                    "role": "system",
+                    "content": "You are a precise technical hiring evaluator. Respond ONLY with valid JSON, no markdown, no explanation.",
+                },
+                {"role": "user", "content": prompt},
+            ],
+            temperature=0.1,
+            max_tokens=500,
+        )
+
     try:
         loop = asyncio.get_running_loop()
-        response = await loop.run_in_executor(
-            None,
-            lambda: groq_client.chat.completions.create(
-                model=GROQ_MODEL,
-                messages=[
-                    {
-                        "role": "system",
-                        "content": "You are a precise technical hiring evaluator. Respond ONLY with valid JSON, no markdown, no explanation.",
-                    },
-                    {"role": "user", "content": prompt},
-                ],
-                temperature=0.1,
-                max_tokens=500,
-            ),
-        )
+        response = await loop.run_in_executor(None, run_llm_call)
         text = response.choices[0].message.content.strip()
 
         # Strip markdown code blocks if present
@@ -214,6 +214,38 @@ Respond ONLY with valid JSON in this exact format, no markdown, no explanation:
             evaluation=eval_res,
         )
     except Exception as e:
+        if "429" in str(e) or "rate" in str(e).lower():
+            logger.warning(f"Groq rate limit hit for {candidate_name} / {jd['title']}. Retrying in 5 seconds...")
+            await asyncio.sleep(5)
+            try:
+                response = await loop.run_in_executor(None, run_llm_call)
+                text = response.choices[0].message.content.strip()
+                text = re.sub(r"^```(?:json)?\s*", "", text, flags=re.MULTILINE)
+                text = re.sub(r"\s*```$", "", text, flags=re.MULTILINE)
+                text = text.strip()
+                data = json.loads(text)
+                eval_res = EvaluationResult(**data)
+                return MatchResultResponse(
+                    candidate_name=candidate_name,
+                    job_title=jd["title"],
+                    baseline_score=baseline_score,
+                    evaluation=eval_res,
+                )
+            except Exception:
+                pass  # fall through to rate-limit fallback
+
+            return MatchResultResponse(
+                candidate_name=candidate_name,
+                job_title=jd["title"],
+                baseline_score=baseline_score,
+                evaluation=EvaluationResult(
+                    technical_score=50,
+                    experience_score=50,
+                    core_tech_gaps=["Evaluation failed"],
+                    reasoning="AI evaluation temporarily unavailable due to rate limits.",
+                ),
+            )
+
         import traceback
         logger.error(f"Groq failed for {candidate_name} / {jd['title']}: {type(e).__name__}: {e}")
         logger.error(traceback.format_exc())
@@ -297,8 +329,8 @@ async def run_matching_engine_stream():
     total = len(top_pairs)
     matching_results.clear()
 
-    async def worker(name, text, jd, score):
-        await asyncio.sleep(1)  # rate limit buffer
+    async def worker(name, text, jd, score, delay=0):
+        await asyncio.sleep(delay)
         try:
             res = await evaluate_with_llm(name, text, jd, score)
             await queue.put(res if res else Exception(f"Failed: {name} → {jd['title']}"))
@@ -306,7 +338,9 @@ async def run_matching_engine_stream():
             await queue.put(e)
 
     async def run_all():
-        tasks = [asyncio.create_task(worker(*pair)) for pair in top_pairs]
+        tasks = []
+        for idx, pair in enumerate(top_pairs):
+            tasks.append(asyncio.create_task(worker(*pair, delay=idx * 2)))
         await asyncio.gather(*tasks)
         await queue.put("DONE")
 

@@ -54,12 +54,11 @@ export const api = {
       body: formData,
     });
     
-    const data = await res.json();
-    const extracted = data.extracted || {};
+    const data = await res.json(); // Array<{filename: string, success: boolean, error?: string}>
     
-    return files.map(f => ({
-      name: f.name,
-      status: extracted[f.name] !== undefined ? "ok" : "error"
+    return data.map((item: any) => ({
+      name: item.filename,
+      status: item.success ? "ok" : "error"
     }));
   },
 

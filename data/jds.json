@@ -14,5 +14,33 @@
       "git",
       "github"
     ]
+  },
+  {
+    "id": "jd-1782829146660",
+    "title": "Prompt Engineer",
+    "department": "Engineering",
+    "description": "Basic understanding of Generative AI tools (text, image, video, or multimodal AI)\n\u2022 Interest in Prompt Engineering and AI-driven creative workflows\n\u2022 Creative mindset with good visualization and problem-solving skills\n\u2022 Willingness to explore and learn new AI tools, models, and technologies\n\u2022 Attention to detail and ability to iterate based on feedback\n\u2022 Basic knowledge of creative pipelines (design, video, or 3D is a plus)\n\u2022 Good communication and teamwork skills\nInternship Responsibilities:\n\u2022 Assist in designing and testing prompts for AI-generated content\n\u2022 Support senior team members in AI-based creative tasks and experiments\n\u2022 Help document prompt libraries, workflows, and best practices\n\u2022 Participate in R&D initiatives involving AI, automation, and creative tools\n\u2022 Collaborate with artists and production teams on AI-assisted projects\n\u2022 Continuously learn and apply new tools and techniques",
+    "requirements": [
+      "AI",
+      "Gen AI",
+      "Prompt engineering",
+      "chatgpt",
+      "claude"
+    ]
+  },
+  {
+    "id": "jd-1782833620969",
+    "title": "Software Developer",
+    "department": "Engineering",
+    "description": "Design, develop, and maintain scalable software applications and systems.\n\n\u2022 Write clean, efficient, and well-documented code in relevant programming languages.\n\n\u2022 Debug, troubleshoot, and resolve software defects and performance issues.\n\n\u2022 Collaborate with engineers and product teams to define software requirements and solutions.\n\n\u2022 Participate in code reviews, testing, and deployment processes.",
+    "requirements": [
+      "Python",
+      "Java",
+      "Javascript",
+      "git",
+      "devops",
+      "debug",
+      "problem solving"
+    ]
   }
 ]
